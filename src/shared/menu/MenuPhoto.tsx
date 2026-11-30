@@ -8,19 +8,20 @@ export function MenuPhoto({
   imageKey,
   ...props
 }: Omit<ComponentProps<"img">, "src"> & { imageKey: string | null }) {
+  const signedUrlLifetime = 24 * 60 * 60;
   const path = imageKey?.startsWith(MENU_PHOTO_PREFIX)
     ? imageKey.slice(MENU_PHOTO_PREFIX.length)
     : null;
   const { data, error } = useQuery({
     queryKey: ["menu-photo", path],
     enabled: Boolean(path),
-    staleTime: 50 * 60 * 1000,
-    refetchInterval: 50 * 60 * 1000,
+    staleTime: 23 * 60 * 60 * 1000,
+    gcTime: 23 * 60 * 60 * 1000,
     queryFn: async () => {
       if (!path) throw new Error("Menu photo path is missing");
       const { data, error } = await supabase.storage
         .from("menu-photos")
-        .createSignedUrl(path, 3600);
+        .createSignedUrl(path, signedUrlLifetime);
       if (error) throw error;
       return data.signedUrl;
     },

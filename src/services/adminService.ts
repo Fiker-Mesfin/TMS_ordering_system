@@ -1,5 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
-import { MENU_PHOTO_PREFIX } from "@/lib/menu-photo";
+import { MENU_PHOTO_PREFIX, optimizeMenuPhoto } from "@/lib/menu-photo";
 
 export async function getAdminPayments() {
   const { data, error } = await supabase
@@ -160,15 +160,20 @@ export async function createMenuItem(input: {
     "image/png": "png",
     "image/webp": "webp",
   };
-  const extension = extensionByType[input.imageFile.type];
-  if (!extension || input.imageFile.size > 5 * 1024 * 1024) {
+  if (!extensionByType[input.imageFile.type] || input.imageFile.size > 5 * 1024 * 1024) {
+    throw new Error("Choose a JPG, PNG, or WebP picture smaller than 5 MB");
+  }
+
+  const imageFile = await optimizeMenuPhoto(input.imageFile);
+  const extension = extensionByType[imageFile.type];
+  if (!extension || imageFile.size > 5 * 1024 * 1024) {
     throw new Error("Choose a JPG, PNG, or WebP picture smaller than 5 MB");
   }
 
   const path = `${crypto.randomUUID()}.${extension}`;
   const { error: uploadError } = await supabase.storage
     .from("menu-photos")
-    .upload(path, input.imageFile, { contentType: input.imageFile.type });
+    .upload(path, imageFile, { contentType: imageFile.type, cacheControl: "86400" });
   if (uploadError) throw uploadError;
   uploadedPath = path;
 
@@ -229,15 +234,20 @@ export async function updateMenuItem(
       "image/png": "png",
       "image/webp": "webp",
     };
-    const extension = extensionByType[input.imageFile.type];
-    if (!extension || input.imageFile.size > 5 * 1024 * 1024) {
+    if (!extensionByType[input.imageFile.type] || input.imageFile.size > 5 * 1024 * 1024) {
+      throw new Error("Choose a JPG, PNG, or WebP picture smaller than 5 MB");
+    }
+
+    const imageFile = await optimizeMenuPhoto(input.imageFile);
+    const extension = extensionByType[imageFile.type];
+    if (!extension || imageFile.size > 5 * 1024 * 1024) {
       throw new Error("Choose a JPG, PNG, or WebP picture smaller than 5 MB");
     }
 
     const path = `${crypto.randomUUID()}.${extension}`;
     const { error } = await supabase.storage
       .from("menu-photos")
-      .upload(path, input.imageFile, { contentType: input.imageFile.type });
+      .upload(path, imageFile, { contentType: imageFile.type, cacheControl: "86400" });
     if (error) throw error;
     uploadedPath = path;
     updates.image_key = `${MENU_PHOTO_PREFIX}${path}`;

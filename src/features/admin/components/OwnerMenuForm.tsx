@@ -212,6 +212,10 @@ export function OwnerMenuForm({ item }: { item?: MenuItem }) {
                     onChange={(event) => chooseFile(event.target.files?.[0], event.currentTarget)}
                     required={!item}
                   />
+                  <p className="text-xs text-muted-foreground">
+                    Photos are resized and compressed before upload. Re-upload existing photos once
+                    to optimize them.
+                  </p>
                 </div>
               </div>
               <div className="flex items-center justify-between">

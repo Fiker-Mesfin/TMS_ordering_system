@@ -131,6 +131,8 @@ callback URL shown in Supabase's Google-provider settings.
   still awaiting payment details appear separately without review actions.
   Filter all loaded orders by delivery date, burger, campus, meal time, and
   payment status, then export matching orders to Excel.
+- Menu photos are resized and compressed before upload. Re-upload existing
+  photos from the owner area once to replace their original, larger files.
 - Switch between dark and light themes; browse the About page.
 
 Payment account information displayed to customers is configured in
