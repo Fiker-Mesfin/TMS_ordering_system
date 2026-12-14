@@ -198,7 +198,7 @@ export function OrderDetailPage({ orderId }: { orderId: string }) {
         <div className="mt-4 space-y-1 border-t border-border pt-4 text-base">
           <div className="flex justify-between">
             <span className="text-muted-foreground">Delivery</span>
-            <span>FREE · ETB 0</span>
+            <span>{formatETB(order.delivery_fee)}</span>
           </div>
           <div className="flex justify-between text-lg font-semibold">
             <span>Total</span>

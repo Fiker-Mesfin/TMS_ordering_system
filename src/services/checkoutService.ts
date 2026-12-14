@@ -14,7 +14,7 @@ export type PlaceOrderInput = {
 export async function getEnabledDeliveryAreas() {
   const { data, error } = await supabase
     .from("delivery_areas")
-    .select("id,name")
+    .select("id,name,delivery_fee")
     .eq("enabled", true)
     .order("sort_order");
   if (error) throw error;

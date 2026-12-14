@@ -165,10 +165,10 @@ function RootComponent() {
                       </li>
                       <li>
                         <a
-                          href="tel:0909841353"
+                          href="tel:0988241287"
                           className="transition-colors hover:text-primary"
                         >
-                          Phone: 0909841353
+                          Phone: 0988241287
                         </a>
                       </li>
                     </ul>

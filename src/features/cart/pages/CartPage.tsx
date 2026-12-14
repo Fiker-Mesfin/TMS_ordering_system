@@ -77,7 +77,7 @@ export function CartPage() {
           </ul>
           <div className="mt-6 space-y-2 rounded-xl border border-border bg-card p-5">
             <Row label="Subtotal (estimate)" value={formatETB(estimate)} />
-            <Row label="Delivery" value="FREE · ETB 0" />
+            <Row label="Delivery" value="Calculated at checkout" />
             <p className="text-sm text-muted-foreground sm:text-base">
               Final total is confirmed by our system at checkout.
             </p>

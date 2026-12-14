@@ -257,9 +257,9 @@ export function AboutPage() {
               Questions? Call{" "}
               <a
                 className="font-semibold text-foreground underline underline-offset-4"
-                href="tel:0909841353"
+                href="tel:0988241287"
               >
-                0909841353
+                0988241287
               </a>{" "}
               or message us on{" "}
               <a

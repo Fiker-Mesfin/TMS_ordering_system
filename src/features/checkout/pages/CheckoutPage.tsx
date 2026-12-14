@@ -11,7 +11,11 @@ import { RequiredMark } from "@/shared/ui/required-mark";
 import { Textarea } from "@/shared/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/ui/select";
 import { useCart, lineUnit } from "@/lib/cart";
-import { formatDeliveryDate, getDeliveryMeetingPoints } from "@/lib/delivery";
+import {
+  formatDeliveryDate,
+  getDeliveryFee,
+  getDeliveryMeetingPoints,
+} from "@/lib/delivery";
 import { formatETB, PHONE_REGEX } from "@/lib/shop";
 import {
   useAvailableMealSlots,
@@ -71,6 +75,7 @@ export function CheckoutPage() {
   const openDeliveryDays = deliveryDays.filter((day) => day.is_open);
   const selectedArea = areas.find((area) => area.id === areaId);
   const meetingPoints = selectedArea ? getDeliveryMeetingPoints(selectedArea.name) : [];
+  const deliveryFee = selectedArea ? getDeliveryFee(selectedArea.name) : 0;
   const unavailableCartLines = lines.filter((line) =>
     menuAvailability.some(
       (availability) =>
@@ -401,11 +406,11 @@ export function CheckoutPage() {
         <div className="mt-4 space-y-1 border-t border-border pt-4 text-base">
           <div className="flex justify-between">
             <span className="text-muted-foreground">Delivery</span>
-            <span>ETB 0</span>
+            <span>{formatETB(deliveryFee)}</span>
           </div>
           <div className="flex justify-between font-semibold">
             <span>Estimated total</span>
-            <span>{formatETB(estimate)}</span>
+            <span>{formatETB(estimate + deliveryFee)}</span>
           </div>
           <p className="pt-1 text-sm text-muted-foreground sm:text-base">
             The final total is calculated by our system when you place the order.

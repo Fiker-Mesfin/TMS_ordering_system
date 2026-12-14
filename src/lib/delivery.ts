@@ -14,7 +14,14 @@ export function getDeliveryMeetingPoints(areaName: string): readonly string[] {
   if (areaName.includes("Amist Kilo")) return ["5 kilo Dorm Gate"];
   if (areaName.includes("FBE")) return ["FBE Dorm Gate"];
   if (areaName.includes("Yared Music School")) return ["At the gate"];
+  if (areaName.includes("ACT")) return ["ACT College Gate"];
+  if (areaName.includes("HilCoE")) return ["HilCoE College Gate"];
   return ["Outer Gate"];
+}
+
+export function getDeliveryFee(areaName: string): number {
+  if (areaName.includes("ACT") || areaName.includes("HilCoE")) return 35;
+  return 0;
 }
 
 export function formatDeliveryDate(date: string) {

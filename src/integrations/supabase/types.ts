@@ -10,18 +10,21 @@ export type Database = {
     Tables: {
       delivery_areas: {
         Row: {
+          delivery_fee: number;
           enabled: boolean;
           id: string;
           name: string;
           sort_order: number;
         };
         Insert: {
+          delivery_fee?: number;
           enabled?: boolean;
           id?: string;
           name: string;
           sort_order?: number;
         };
         Update: {
+          delivery_fee?: number;
           enabled?: boolean;
           id?: string;
           name?: string;
